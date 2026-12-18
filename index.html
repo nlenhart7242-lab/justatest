@@ -1,11 +1,13 @@
-<!-- 1. THE BUTTON (Style this however you want on your site) -->
-<button onclick="launchGame(this)" style="padding: 14px 28px; font-size: 16px; font-weight: bold; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer;">
-  ▶ Play Game
-</button>
+<!-- ========================================== -->
+<!-- GAME 1 (Duplicate this block for more!)    -->
+<!-- ========================================== -->
+<div class="game-slot" style="margin-bottom: 12px;">
+  <button onclick="playGame(this)" style="padding: 14px 28px; font-size: 16px; font-weight: bold; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer;">
+    ▶ Play Brotato
+  </button>
 
-<!-- 2. YOUR GAME CODE (Hidden until clicked - paste your Brotato HTML inside here) -->
-<template>
-  <script>
+  <template>
+    <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
@@ -271,33 +273,51 @@
 </body>
 </html>
 
-</template>
+  </template>
+</div>
 
-<!-- 3. THE SCRIPT (Put this once at the bottom of your page/block) -->
+
+<!-- ========================================== -->
+<!-- SHARED SCRIPT (Include ONCE at the bottom) -->
+<!-- ========================================== -->
 <script>
-  function launchGame(btn) {
-    // Grabs the <template> right after the clicked button
-    const gameCode = btn.nextElementSibling.innerHTML;
+  let activeIframe = null;
 
-    const iframe = document.createElement("iframe");
+  function playGame(btn) {
+    const slot = btn.parentElement;
+    let iframe = slot.querySelector("iframe");
+
+    // 1. First time clicking this button: create its dedicated iframe
+    if (!iframe) {
+      const gameCode = slot.querySelector("template").innerHTML;
+      iframe = document.createElement("iframe");
+      iframe.allowFullscreen = true;
+      iframe.srcdoc = gameCode;
+      slot.appendChild(iframe);
+      
+      // Change button text to show it's running in the background
+      btn.textContent = btn.textContent.replace("▶ Play", "⏯ Resume");
+    }
+
+    // 2. Move the iframe onto the screen and go fullscreen
     iframe.style.cssText = "position:fixed; top:0; left:0; width:100vw; height:100vh; border:none; z-index:999999; background:#000;";
-    iframe.allowFullscreen = true;
-    iframe.srcdoc = gameCode;
-    document.body.appendChild(iframe);
+    activeIframe = iframe;
 
-    if (iframe.requestFullscreen) iframe.requestFullscreen();
+    if (iframe.requestFullscreen) iframe.requestFullscreen().catch(() => {});
     else if (iframe.webkitRequestFullscreen) iframe.webkitRequestFullscreen();
 
     iframe.focus();
-
-    const cleanup = () => {
-      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        iframe.remove();
-        document.removeEventListener("fullscreenchange", cleanup);
-        document.removeEventListener("webkitfullscreenchange", cleanup);
-      }
-    };
-    document.addEventListener("fullscreenchange", cleanup);
-    document.addEventListener("webkitfullscreenchange", cleanup);
   }
+
+  // 3. When exiting fullscreen (ESC), hide the iframe off-screen instead of deleting it
+  function handleFullscreenExit() {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement && activeIframe) {
+      // Hiding off-screen (instead of display:none) keeps WebGL/Godot canvases from crashing
+      activeIframe.style.cssText = "position:fixed; top:-9999px; left:-9999px; width:1px; height:1px; border:none;";
+      activeIframe = null;
+    }
+  }
+
+  document.addEventListener("fullscreenchange", handleFullscreenExit);
+  document.addEventListener("webkitfullscreenchange", handleFullscreenExit);
 </script>
