@@ -1,0 +1,71 @@
+<!-- ========================================== -->
+<!-- GAME 1 (Duplicate this block for more!)    -->
+<!-- ========================================== -->
+<div class="game-slot" style="margin-bottom: 12px;">
+  <button onclick="playGame(this)" style="padding: 14px 28px; font-size: 16px; font-weight: bold; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer;">
+    ▶ Play Brotato
+  </button>
+
+  <template>
+    <!-- PASTE GAME 1 FULL HTML CODE HERE -->
+  </template>
+</div>
+
+<!-- ========================================== -->
+<!-- GAME 2 (Example stacked right below)       -->
+<!-- ========================================== -->
+<div class="game-slot" style="margin-bottom: 12px;">
+  <button onclick="playGame(this)" style="padding: 14px 28px; font-size: 16px; font-weight: bold; background: #16a34a; color: white; border: none; border-radius: 6px; cursor: pointer;">
+    ▶ Play Game 2
+  </button>
+
+  <template>
+    <!-- PASTE GAME 2 FULL HTML CODE HERE -->
+  </template>
+</div>
+
+
+<!-- ========================================== -->
+<!-- SHARED SCRIPT (Include ONCE at the bottom) -->
+<!-- ========================================== -->
+<script>
+  let activeIframe = null;
+
+  function playGame(btn) {
+    const slot = btn.parentElement;
+    let iframe = slot.querySelector("iframe");
+
+    // 1. First time clicking this button: create its dedicated iframe
+    if (!iframe) {
+      const gameCode = slot.querySelector("template").innerHTML;
+      iframe = document.createElement("iframe");
+      iframe.allowFullscreen = true;
+      iframe.srcdoc = gameCode;
+      slot.appendChild(iframe);
+      
+      // Change button text to show it's running in the background
+      btn.textContent = btn.textContent.replace("▶ Play", "⏯ Resume");
+    }
+
+    // 2. Move the iframe onto the screen and go fullscreen
+    iframe.style.cssText = "position:fixed; top:0; left:0; width:100vw; height:100vh; border:none; z-index:999999; background:#000;";
+    activeIframe = iframe;
+
+    if (iframe.requestFullscreen) iframe.requestFullscreen().catch(() => {});
+    else if (iframe.webkitRequestFullscreen) iframe.webkitRequestFullscreen();
+
+    iframe.focus();
+  }
+
+  // 3. When exiting fullscreen (ESC), hide the iframe off-screen instead of deleting it
+  function handleFullscreenExit() {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement && activeIframe) {
+      // Hiding off-screen (instead of display:none) keeps WebGL/Godot canvases from crashing
+      activeIframe.style.cssText = "position:fixed; top:-9999px; left:-9999px; width:1px; height:1px; border:none;";
+      activeIframe = null;
+    }
+  }
+
+  document.addEventListener("fullscreenchange", handleFullscreenExit);
+  document.addEventListener("webkitfullscreenchange", handleFullscreenExit);
+</script>
