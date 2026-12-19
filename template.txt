@@ -29,27 +29,75 @@
 <!-- SHARED SCRIPT (Include ONCE at the bottom) -->
 <!-- ========================================== -->
 <script>
-  let activeIframe = null;
+  let fullscreenIframe = null;
+  let runningSlot = null;
+
+  // This script is injected into the game iframe to intercept & control all audio
+  const audioControllerScript = `
+    <script>
+      (function() {
+        const audioContexts = [];
+        const OrigAudioContext = window.AudioContext || window.webkitAudioContext;
+
+        // Track every Web Audio API context the game creates (used by Godot, Unity, etc.)
+        if (OrigAudioContext) {
+          const PatchedAudioContext = function(...args) {
+            const ctx = new OrigAudioContext(...args);
+            audioContexts.push(ctx);
+            return ctx;
+          };
+          PatchedAudioContext.prototype = OrigAudioContext.prototype;
+          window.AudioContext = PatchedAudioContext;
+          if (window.webkitAudioContext) window.webkitAudioContext = PatchedAudioContext;
+        }
+
+        // Listen for mute/unmute commands from the parent page
+        window.addEventListener("message", (event) => {
+          if (event.data === "MUTE_GAME") {
+            audioContexts.forEach(ctx => { if (ctx.state === "running") ctx.suspend(); });
+            document.querySelectorAll("audio, video").forEach(el => { el.muted = true; });
+          } else if (event.data === "UNMUTE_GAME") {
+            audioContexts.forEach(ctx => { if (ctx.state === "suspended") ctx.resume(); });
+            document.querySelectorAll("audio, video").forEach(el => { el.muted = false; });
+          }
+        });
+      })();
+    <\/script>
+  `;
 
   function playGame(btn) {
     const slot = btn.parentElement;
-    let iframe = slot.querySelector("iframe");
 
-    // 1. First time clicking this button: create its dedicated iframe
-    if (!iframe) {
-      const gameCode = slot.querySelector("template").innerHTML;
-      iframe = document.createElement("iframe");
-      iframe.allowFullscreen = true;
-      iframe.srcdoc = gameCode;
-      slot.appendChild(iframe);
-      
-      // Change button text to show it's running in the background
-      btn.textContent = btn.textContent.replace("▶ Play", "⏯ Resume");
+    // 1. If a different game is currently running, destroy it and reset its button
+    if (runningSlot && runningSlot !== slot) {
+      const oldIframe = runningSlot.querySelector("iframe");
+      if (oldIframe) oldIframe.remove();
+
+      const oldBtn = runningSlot.querySelector("button");
+      oldBtn.textContent = oldBtn.textContent.replace("⏯ Resume", "▶ Play");
+      runningSlot = null;
     }
 
-    // 2. Move the iframe onto the screen and go fullscreen
+    let iframe = slot.querySelector("iframe");
+
+    // 2. If this game isn't running yet, create its iframe with the audio controller injected at the very top
+    if (!iframe) {
+      const rawGameCode = slot.querySelector("template").innerHTML;
+      iframe = document.createElement("iframe");
+      iframe.allowFullscreen = true;
+      iframe.srcdoc = audioControllerScript + rawGameCode;
+      slot.appendChild(iframe);
+
+      btn.textContent = btn.textContent.replace("▶ Play", "⏯ Resume");
+      runningSlot = slot;
+    } else {
+      // Unmute if resuming an already-running game
+      iframe.contentWindow.postMessage("UNMUTE_GAME", "*");
+    }
+
+    // 3. Bring iframe on-screen and enter fullscreen
     iframe.style.cssText = "position:fixed; top:0; left:0; width:100vw; height:100vh; border:none; z-index:999999; background:#000;";
-    activeIframe = iframe;
+    fullscreenIframe = iframe;
 
     if (iframe.requestFullscreen) iframe.requestFullscreen().catch(() => {});
     else if (iframe.webkitRequestFullscreen) iframe.webkitRequestFullscreen();
@@ -57,12 +105,12 @@
     iframe.focus();
   }
 
-  // 3. When exiting fullscreen (ESC), hide the iframe off-screen instead of deleting it
+  // 4. When pressing ESC, hide the game off-screen AND mute its audio
   function handleFullscreenExit() {
-    if (!document.fullscreenElement && !document.webkitFullscreenElement && activeIframe) {
-      // Hiding off-screen (instead of display:none) keeps WebGL/Godot canvases from crashing
-      activeIframe.style.cssText = "position:fixed; top:-9999px; left:-9999px; width:1px; height:1px; border:none;";
-      activeIframe = null;
+    if (!document.fullscreenElement && !document.webkitFullscreenElement && fullscreenIframe) {
+      fullscreenIframe.contentWindow.postMessage("MUTE_GAME", "*");
+      fullscreenIframe.style.cssText = "position:fixed; top:-9999px; left:-9999px; width:1px; height:1px; border:none;";
+      fullscreenIframe = null;
     }
   }
 
