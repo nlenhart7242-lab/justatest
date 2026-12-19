@@ -17,8 +17,36 @@
   <!-- GAME 2: Grab HTML File from a URL -->
   <div class="game-slot" style="margin-bottom: 12px;">
     <button onclick="playGame(this)" data-url="https://raw.githubusercontent.com/cmcbroski621/audio_books/refs/heads/main/games/tomb_of_the_mask.html" style="padding: 14px 28px; font-size: 16px; font-weight: bold; background: #16a34a; color: white; border: none; border-radius: 6px; cursor: pointer;">
-      ▶ Play Fetched TOTM
+      ▶ Play Fetched TOTM (broken)
     </button>
+  </div>
+
+  <div class="game-slot" style="margin-bottom: 12px;">
+    <button onclick="openGameTab(this)" style="padding: 14px 28px; font-size: 16px; font-weight: bold; background: #0d9488; color: white; border: none; border-radius: 6px; cursor: pointer;">
+      ↗ Play TOTM (New Tab)
+    </button>
+    <template>
+      <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-L7856P3VNT');
+</script><base href="https://cdn.jsdelivr.net/gh/rcmcom/tombofthemask@main/"><link href="style.css" rel="stylesheet">
+
+    <meta name="robots" content="noindex,nofollow" />
+    
+    <style>
+
+</style>
+</head><body dir="ltr"><script src="UnityProgress.js"></script><script src="d5fuh3d/UnityLoader.js"></script><script>
+      var gameInstance = UnityLoader.instantiate("gameContainer", "d5fuh3d/totm.json", {onProgress: UnityProgress,Module:{onRuntimeInitialized: function() {UnityProgress(gameInstance, "complete")}}});
+    </script><div class="webgl-content">
+        <div id="gameContainer" style="width: 100%; height: 100%; margin: auto"></div>
+        </div>
+<script src="addc4348-16c2-4645-9dff-f99b962e39ef_scr.js"></script>
+
+    </template>
   </div>
 
 </div>
@@ -154,6 +182,39 @@
   ].join("\n");
 
   // --- GAME LAUNCHER & FULLSCREEN LOGIC ---
+    async function openGameTab(btn) {
+    const slot = btn.parentElement;
+    const fileUrl = btn.getAttribute("data-url");
+
+    const newTab = window.open("about:blank", "_blank");
+    if (!newTab) {
+      alert("Pop-up blocked! Please allow pop-ups for this site.");
+      return;
+    }
+
+    newTab.document.write("<body style='background:#000;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;'><h2>Loading...</h2></body>");
+
+    try {
+      let code = "";
+      if (fileUrl) {
+        const res = await fetch(fileUrl);
+        if (!res.ok) throw new Error("Fetch failed");
+        code = await res.text();
+        const base = fileUrl.substring(0, fileUrl.lastIndexOf("/") + 1);
+        if (!code.includes("<base")) code = `<base href="${base}">` + code;
+      } else {
+        code = slot.querySelector("template").innerHTML;
+      }
+
+      newTab.document.open();
+      newTab.document.write(code);
+      newTab.document.close();
+    } catch (err) {
+      newTab.close();
+      alert("Could not load HTML file into new tab.");
+    }
+  }
+
   async function playGame(btn) {
     const slot = btn.parentElement;
 
