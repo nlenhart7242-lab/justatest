@@ -1,26 +1,60 @@
 <!-- ========================================== -->
-<!-- GAME 1: Pasted HTML Code (<template>)      -->
+<!-- GAME LIST CONTAINER                        -->
 <!-- ========================================== -->
-<div class="game-slot" style="margin-bottom: 12px;">
-  <button onclick="playGame(this)" style="padding: 14px 28px; font-size: 16px; font-weight: bold; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer;">
-    ▶ Play Brotato
-  </button>
+<div id="game-list">
 
-  <template>
-    <!-- PASTE GAME 1 FULL HTML CODE HERE -->
-  </template>
+  <!-- GAME 1: Pasted HTML Code (<template>) -->
+  <div class="game-slot" style="margin-bottom: 12px;">
+    <button onclick="playGame(this)" style="padding: 14px 28px; font-size: 16px; font-weight: bold; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer;">
+      ▶ Play Brotato
+    </button>
+
+    <template>
+      <!-- PASTE GAME 1 FULL HTML CODE HERE -->
+    </template>
+  </div>
+
+  <!-- GAME 2: Grab HTML File from a URL -->
+  <div class="game-slot" style="margin-bottom: 12px;">
+    <button onclick="playGame(this)" data-url="https://githubusercontent.com" style="padding: 14px 28px; font-size: 16px; font-weight: bold; background: #16a34a; color: white; border: none; border-radius: 6px; cursor: pointer;">
+      ▶ Play Fetched Brotato
+    </button>
+  </div>
+
 </div>
 
 <!-- ========================================== -->
-<!-- GAME 2: Grab HTML File from a URL          -->
+<!-- BOTTOM "+ ADD GAME" BUTTON                 -->
 <!-- ========================================== -->
-<div class="game-slot" style="margin-bottom: 12px;">
-  <!-- Replace data-url with the direct link to your .html file -->
-  <button onclick="playGame(this)" data-url="https://githubusercontent.com" style="padding: 14px 28px; font-size: 16px; font-weight: bold; background: #16a34a; color: white; border: none; border-radius: 6px; cursor: pointer;">
-    ▶ Play Fetched HTML Game
+<div style="margin-top: 24px;">
+  <button onclick="openAddModal()" style="padding: 12px 22px; font-size: 15px; font-weight: bold; background: #334155; color: #f8fafc; border: 1px dashed #94a3b8; border-radius: 6px; cursor: pointer;">
+    + Add Custom Game
   </button>
 </div>
 
+<!-- ========================================== -->
+<!-- IN-WEBSITE POPUP MODAL (Hidden by default) -->
+<!-- ========================================== -->
+<div id="add-game-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.75); z-index: 999998; justify-content: center; align-items: center; font-family: system-ui, -apple-system, sans-serif;">
+  <div style="background: #1e293b; color: white; padding: 24px; border-radius: 10px; width: 90%; max-width: 500px; box-shadow: 0 10px 25px rgba(0,0,0,0.6); border: 1px solid #334155;">
+    <h3 style="margin-top: 0; margin-bottom: 16px; font-size: 20px;">Add New Game</h3>
+
+    <label style="display: block; font-size: 14px; margin-bottom: 6px; color: #cbd5e1;">Game Title</label>
+    <input id="new-game-title" type="text" placeholder="e.g., My Custom Game" style="width: 100%; box-sizing: border-box; padding: 10px; margin-bottom: 16px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 15px;">
+
+    <label style="display: block; font-size: 14px; margin-bottom: 6px; color: #cbd5e1;">Paste HTML Code (or a raw .html URL)</label>
+    <textarea id="new-game-code" rows="8" placeholder="Paste full HTML code here, or paste a https://... link" style="width: 100%; box-sizing: border-box; padding: 10px; margin-bottom: 18px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #38bdf8; font-family: monospace; font-size: 13px; resize: vertical;"></textarea>
+
+    <div style="display: flex; justify-content: flex-end; gap: 10px;">
+      <button onclick="closeAddModal()" style="padding: 10px 18px; background: #475569; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">
+        Cancel
+      </button>
+      <button onclick="saveNewGame()" style="padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">
+        Add Button
+      </button>
+    </div>
+  </div>
+</div>
 
 <!-- ========================================== -->
 <!-- SHARED SCRIPT (Include ONCE at the bottom) -->
@@ -29,59 +63,100 @@
   let fullscreenIframe = null;
   let runningSlot = null;
 
-  // Audio interceptor injected into ALL games (both pasted and fetched)
-  const audioControllerScript = `
-    <script>
-      (function() {
-        const audioContexts = [];
-        const htmlAudios = [];
-        let isMuted = false;
+  // --- MODAL POPUP CONTROLS ---
+  function openAddModal() {
+    document.getElementById("new-game-title").value = "";
+    document.getElementById("new-game-code").value = "";
+    document.getElementById("add-game-modal").style.display = "flex";
+    document.getElementById("new-game-title").focus();
+  }
 
-        const OrigAudioContext = window.AudioContext || window.webkitAudioContext;
-        if (OrigAudioContext) {
-          const PatchedAudioContext = function(...args) {
-            const ctx = new OrigAudioContext(...args);
-            audioContexts.push(ctx);
-            if (isMuted) ctx.suspend();
-            return ctx;
-          };
-          PatchedAudioContext.prototype = OrigAudioContext.prototype;
-          window.AudioContext = PatchedAudioContext;
-          if (window.webkitAudioContext) window.webkitAudioContext = PatchedAudioContext;
-        }
+  function closeAddModal() {
+    document.getElementById("add-game-modal").style.display = "none";
+  }
 
-        const OrigAudio = window.Audio;
-        if (OrigAudio) {
-          window.Audio = function(...args) {
-            const audio = new OrigAudio(...args);
-            audio.muted = isMuted;
-            htmlAudios.push(audio);
-            return audio;
-          };
-          window.Audio.prototype = OrigAudio.prototype;
-        }
+  function saveNewGame() {
+    const title = document.getElementById("new-game-title").value.trim() || "Custom Game";
+    const code = document.getElementById("new-game-code").value.trim();
 
-        window.addEventListener("message", (event) => {
-          if (event.data === "MUTE_GAME") {
-            isMuted = true;
-            audioContexts.forEach(ctx => { if (ctx.state === "running") ctx.suspend(); });
-            htmlAudios.forEach(a => { a.muted = true; });
-            document.querySelectorAll("audio, video").forEach(el => { el.muted = true; });
-          } else if (event.data === "UNMUTE_GAME") {
-            isMuted = false;
-            audioContexts.forEach(ctx => { if (ctx.state === "suspended") ctx.resume(); });
-            htmlAudios.forEach(a => { a.muted = false; });
-            document.querySelectorAll("audio, video").forEach(el => { el.muted = false; });
-          }
-        });
-      })();
-    <\/script>
-  `;
+    if (!code) {
+      alert("Please paste some HTML code or a URL first!");
+      return;
+    }
 
+    const slot = document.createElement("div");
+    slot.className = "game-slot";
+    slot.style.marginBottom = "12px";
+
+    const btn = document.createElement("button");
+    btn.textContent = "▶ Play " + title;
+    btn.style.cssText = "padding: 14px 28px; font-size: 16px; font-weight: bold; background: #9333ea; color: white; border: none; border-radius: 6px; cursor: pointer;";
+    btn.onclick = function() { playGame(this); };
+
+    slot.appendChild(btn);
+
+    if (code.startsWith("http://") || code.startsWith("https://")) {
+      btn.setAttribute("data-url", code);
+    } else {
+      const tpl = document.createElement("template");
+      tpl.innerHTML = code;
+      slot.appendChild(tpl);
+    }
+
+    document.getElementById("game-list").appendChild(slot);
+    closeAddModal();
+  }
+
+  // --- AUDIO CONTROLLER FOR IFRAMES ---
+  const audioControllerScript = [
+    "<scr" + "ipt>",
+    "(function() {",
+    "  const audioContexts = [];",
+    "  const htmlAudios = [];",
+    "  let isMuted = false;",
+    "  const OrigAudioContext = window.AudioContext || window.webkitAudioContext;",
+    "  if (OrigAudioContext) {",
+    "    const PatchedAudioContext = function(...args) {",
+    "      const ctx = new OrigAudioContext(...args);",
+    "      audioContexts.push(ctx);",
+    "      if (isMuted) ctx.suspend();",
+    "      return ctx;",
+    "    };",
+    "    PatchedAudioContext.prototype = OrigAudioContext.prototype;",
+    "    window.AudioContext = PatchedAudioContext;",
+    "    if (window.webkitAudioContext) window.webkitAudioContext = PatchedAudioContext;",
+    "  }",
+    "  const OrigAudio = window.Audio;",
+    "  if (OrigAudio) {",
+    "    window.Audio = function(...args) {",
+    "      const audio = new OrigAudio(...args);",
+    "      audio.muted = isMuted;",
+    "      htmlAudios.push(audio);",
+    "      return audio;",
+    "    };",
+    "    window.Audio.prototype = OrigAudio.prototype;",
+    "  }",
+    "  window.addEventListener('message', (event) => {",
+    "    if (event.data === 'MUTE_GAME') {",
+    "      isMuted = true;",
+    "      audioContexts.forEach(ctx => { if (ctx.state === 'running') ctx.suspend(); });",
+    "      htmlAudios.forEach(a => { a.muted = true; });",
+    "      document.querySelectorAll('audio, video').forEach(el => { el.muted = true; });",
+    "    } else if (event.data === 'UNMUTE_GAME') {",
+    "      isMuted = false;",
+    "      audioContexts.forEach(ctx => { if (ctx.state === 'suspended') ctx.resume(); });",
+    "      htmlAudios.forEach(a => { a.muted = false; });",
+    "      document.querySelectorAll('audio, video').forEach(el => { el.muted = false; });",
+    "    }",
+    "  });",
+    "})();",
+    "</scr" + "ipt>"
+  ].join("\n");
+
+  // --- GAME LAUNCHER & FULLSCREEN LOGIC ---
   async function playGame(btn) {
     const slot = btn.parentElement;
 
-    // 1. Stop and clean up any previously running game
     if (runningSlot && runningSlot !== slot) {
       const oldIframe = runningSlot.querySelector("iframe");
       if (oldIframe) oldIframe.remove();
@@ -93,13 +168,11 @@
 
     let iframe = slot.querySelector("iframe");
 
-    // 2. Create iframe and load HTML if not already running
     if (!iframe) {
       let rawGameCode = "";
       const fileUrl = btn.getAttribute("data-url");
 
       if (fileUrl) {
-        // Grab the raw HTML text from the URL
         const originalText = btn.textContent;
         btn.textContent = "⏳ Loading...";
         btn.disabled = true;
@@ -109,7 +182,6 @@
           if (!response.ok) throw new Error("Failed to fetch HTML file");
           rawGameCode = await response.text();
 
-          // Inject a <base> tag so relative assets (images/scripts) load from the file's original folder
           const baseFolder = fileUrl.substring(0, fileUrl.lastIndexOf("/") + 1);
           if (!rawGameCode.includes("<base")) {
             rawGameCode = `<base href="${baseFolder}">` + rawGameCode;
@@ -124,7 +196,6 @@
         btn.disabled = false;
         btn.textContent = originalText.replace("▶ Play", "⏯ Resume");
       } else {
-        // Load from pasted <template> HTML
         rawGameCode = slot.querySelector("template").innerHTML;
         btn.textContent = btn.textContent.replace("▶ Play", "⏯ Resume");
       }
@@ -135,11 +206,9 @@
       slot.appendChild(iframe);
       runningSlot = slot;
     } else {
-      // Unmute if resuming an already-running game
       iframe.contentWindow.postMessage("UNMUTE_GAME", "*");
     }
 
-    // 3. Bring iframe on-screen and enter fullscreen
     iframe.style.cssText = "position:fixed; top:0; left:0; width:100vw; height:100vh; border:none; z-index:999999; background:#000;";
     fullscreenIframe = iframe;
 
@@ -149,7 +218,6 @@
     iframe.focus();
   }
 
-  // 4. Hide and mute when exiting fullscreen
   function handleFullscreenExit() {
     if (!document.fullscreenElement && !document.webkitFullscreenElement && fullscreenIframe) {
       fullscreenIframe.contentWindow.postMessage("MUTE_GAME", "*");
