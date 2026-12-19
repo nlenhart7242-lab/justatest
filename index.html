@@ -1,279 +1,24 @@
 <!-- ========================================== -->
-<!-- GAME 1 (Duplicate this block for more!)    -->
+<!-- GAME 1: Pasted HTML Code (<template>)      -->
 <!-- ========================================== -->
 <div class="game-slot" style="margin-bottom: 12px;">
   <button onclick="playGame(this)" style="padding: 14px 28px; font-size: 16px; font-weight: bold; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer;">
-    ▶ Play Brotato
+    ▶ Play nothing yet
   </button>
 
   <template>
-    <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-L7856P3VNT');
-</script><!DOCTYPE html>
-<html xmlns='http://www.w3.org/1999/xhtml' lang='' xml:lang=''>
-<head>
-<base href="https://cdn.jsdelivr.net/gh/cmcbroski621/audio_books/assets/brotato/">
-	<meta charset='utf-8' />
-	<meta name='viewport' content='width=device-width, user-scalable=no' />
-	<title>Brotato</title>
-	<style type='text/css'>
-
-		body {
-			touch-action: none;
-			margin: 0;
-			border: 0 none;
-			padding: 0;
-			text-align: center;
-			background-color: black;
-		}
-
-		#canvas {
-			display: block;
-			margin: 0;
-			color: white;
-		}
-
-		#canvas:focus {
-			outline: none;
-		}
-
-		.godot {
-			font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-			color: #e0e0e0;
-			background-color: #3b3943;
-			background-image: linear-gradient(to bottom, #403e48, #35333c);
-			border: 1px solid #45434e;
-			box-shadow: 0 0 1px 1px #2f2d35;
-		}
-
-
-		/* Status display
-		 * ============== */
-
-		#status {
-			position: absolute;
-			left: 0;
-			top: 0;
-			right: 0;
-			bottom: 0;
-			display: flex;
-			justify-content: center;
-			align-items: center;
-			/* don't consume click events - make children visible explicitly */
-			visibility: hidden;
-		}
-
-		#status-progress {
-			width: 366px;
-			height: 7px;
-			background-color: #38363A;
-			border: 1px solid #444246;
-			padding: 1px;
-			box-shadow: 0 0 2px 1px #1B1C22;
-			border-radius: 2px;
-			visibility: visible;
-		}
-
-		@media only screen and (orientation:portrait) {
-			#status-progress {
-				width: 61.8%;
-			}
-		}
-
-		#status-progress-inner {
-			height: 100%;
-			width: 0;
-			box-sizing: border-box;
-			transition: width 0.5s linear;
-			background-color: #202020;
-			border: 1px solid #222223;
-			box-shadow: 0 0 1px 1px #27282E;
-			border-radius: 3px;
-		}
-
-		#status-indeterminate {
-			height: 42px;
-			visibility: visible;
-			position: relative;
-		}
-
-		#status-indeterminate > div {
-			width: 4.5px;
-			height: 0;
-			border-style: solid;
-			border-width: 9px 3px 0 3px;
-			border-color: #2b2b2b transparent transparent transparent;
-			transform-origin: center 21px;
-			position: absolute;
-		}
-
-		#status-indeterminate > div:nth-child(1) { transform: rotate( 22.5deg); }
-		#status-indeterminate > div:nth-child(2) { transform: rotate( 67.5deg); }
-		#status-indeterminate > div:nth-child(3) { transform: rotate(112.5deg); }
-		#status-indeterminate > div:nth-child(4) { transform: rotate(157.5deg); }
-		#status-indeterminate > div:nth-child(5) { transform: rotate(202.5deg); }
-		#status-indeterminate > div:nth-child(6) { transform: rotate(247.5deg); }
-		#status-indeterminate > div:nth-child(7) { transform: rotate(292.5deg); }
-		#status-indeterminate > div:nth-child(8) { transform: rotate(337.5deg); }
-
-		#status-notice {
-			margin: 0 100px;
-			line-height: 1.3;
-			visibility: visible;
-			padding: 4px 6px;
-			visibility: visible;
-		}
-	
-</style>
-<link id='-gd-engine-icon' rel='icon' type='image/png' href='index.icon.png' />
-<link rel='apple-touch-icon' href='index.apple-touch-icon.png'/>
-
-</head>
-<body>
-	<canvas id='canvas'>
-		HTML5 canvas appears to be unsupported in the current browser.<br />
-		Please try updating or use a different browser.
-	</canvas>
-	<div id='status'>
-		<div id='status-progress' style='display: none;' oncontextmenu='event.preventDefault();'><div id ='status-progress-inner'></div></div>
-		<div id='status-indeterminate' style='display: none;' oncontextmenu='event.preventDefault();'>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-		</div>
-		<div id='status-notice' class='godot' style='display: none;'></div>
-	</div>
-	
-	<script src="main.js"></script>
-	<div id="loading-text" style="color: white; font-family: times new roman; font-size: 48px; text-align: center; margin-top: 20px;">the game is loading be patient</div>
-	<div id="status">
-	<img id="status-splash" class="show-image--false fullsize--false use-filter--false" src="index.png" alt="">
-	<progress id="status-progress"></progress>
-	<div id="status-notice"></div>
-	</div>
-	<script type='text/javascript' src='index.js'></script>
-	<script type='text/javascript'>//<![CDATA[
-
-		window.godotRunStart=function(){
-		const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":138330272,"index.wasm":25658069},"focusCanvas":true,"gdnativeLibs":[]};
-		var engine = new Engine(GODOT_CONFIG);
-
-		(function() {
-			const INDETERMINATE_STATUS_STEP_MS = 100;
-			var statusProgress = document.getElementById('status-progress');
-			var statusProgressInner = document.getElementById('status-progress-inner');
-			var statusIndeterminate = document.getElementById('status-indeterminate');
-			var statusNotice = document.getElementById('status-notice');
-
-			var initializing = true;
-			var statusMode = 'hidden';
-
-			var animationCallbacks = [];
-			function animate(time) {
-				animationCallbacks.forEach(callback => callback(time));
-				requestAnimationFrame(animate);
-			}
-			requestAnimationFrame(animate);
-
-			function setStatusMode(mode) {
-
-				if (statusMode === mode || !initializing)
-					return;
-				[statusProgress, statusIndeterminate, statusNotice].forEach(elem => {
-					elem.style.display = 'none';
-				});
-				animationCallbacks = animationCallbacks.filter(function(value) {
-					return (value != animateStatusIndeterminate);
-				});
-				switch (mode) {
-					case 'progress':
-						statusProgress.style.display = 'block';
-						break;
-					case 'indeterminate':
-						statusIndeterminate.style.display = 'block';
-						animationCallbacks.push(animateStatusIndeterminate);
-						break;
-					case 'notice':
-						statusNotice.style.display = 'block';
-						break;
-					case 'hidden':
-						break;
-					default:
-						throw new Error('Invalid status mode');
-				}
-				statusMode = mode;
-			}
-
-			function animateStatusIndeterminate(ms) {
-				var i = Math.floor(ms / INDETERMINATE_STATUS_STEP_MS % 8);
-				if (statusIndeterminate.children[i].style.borderTopColor == '') {
-					Array.prototype.slice.call(statusIndeterminate.children).forEach(child => {
-						child.style.borderTopColor = '';
-					});
-					statusIndeterminate.children[i].style.borderTopColor = '#dfdfdf';
-				}
-			}
-
-			function setStatusNotice(text) {
-				while (statusNotice.lastChild) {
-					statusNotice.removeChild(statusNotice.lastChild);
-				}
-				var lines = text.split('\n');
-				lines.forEach((line) => {
-					statusNotice.appendChild(document.createTextNode(line));
-					statusNotice.appendChild(document.createElement('br'));
-				});
-			};
-
-			function displayFailureNotice(err) {
-				var msg = err.message || err;
-				console.error(msg);
-				setStatusNotice(msg);
-				setStatusMode('notice');
-				initializing = false;
-			};
-
-			if (!Engine.isWebGLAvailable()) {
-				displayFailureNotice('WebGL not available');
-			} else {
-				setStatusMode('indeterminate');
-				engine.startGame({
-					'onProgress': function (current, total) {
-						if (total > 0) {
-							statusProgressInner.style.width = current/total * 100 + '%';
-							setStatusMode('progress');
-							if (current === total) {
-								// wait for progress bar animation
-								setTimeout(() => {
-									setStatusMode('indeterminate');
-								}, 500);
-							}
-						} else {
-							setStatusMode('indeterminate');
-						}
-					},
-				}).then(() => {
-					setStatusMode('hidden');
-					initializing = false;
-				}, displayFailureNotice);
-			}
-		})();
-		};
-	//]]></script>
-
-</body>
-</html>
-
+    <!-- PASTE GAME 1 FULL HTML CODE HERE -->
   </template>
+</div>
+
+<!-- ========================================== -->
+<!-- GAME 2: Grab HTML File from a URL          -->
+<!-- ========================================== -->
+<div class="game-slot" style="margin-bottom: 12px;">
+  <!-- Replace data-url with the direct link to your .html file -->
+  <button onclick="playGame(this)" data-url="https://raw.githubusercontent.com/cmcbroski621/audio_books/refs/heads/main/games/brotato.html" style="padding: 14px 28px; font-size: 16px; font-weight: bold; background: #16a34a; color: white; border: none; border-radius: 6px; cursor: pointer;">
+    ▶ Play brotato grabbed
+  </button>
 </div>
 
 
@@ -281,27 +26,122 @@
 <!-- SHARED SCRIPT (Include ONCE at the bottom) -->
 <!-- ========================================== -->
 <script>
-  let activeIframe = null;
+  let fullscreenIframe = null;
+  let runningSlot = null;
 
-  function playGame(btn) {
+  // Audio interceptor injected into ALL games (both pasted and fetched)
+  const audioControllerScript = `
+    <script>
+      (function() {
+        const audioContexts = [];
+        const htmlAudios = [];
+        let isMuted = false;
+
+        const OrigAudioContext = window.AudioContext || window.webkitAudioContext;
+        if (OrigAudioContext) {
+          const PatchedAudioContext = function(...args) {
+            const ctx = new OrigAudioContext(...args);
+            audioContexts.push(ctx);
+            if (isMuted) ctx.suspend();
+            return ctx;
+          };
+          PatchedAudioContext.prototype = OrigAudioContext.prototype;
+          window.AudioContext = PatchedAudioContext;
+          if (window.webkitAudioContext) window.webkitAudioContext = PatchedAudioContext;
+        }
+
+        const OrigAudio = window.Audio;
+        if (OrigAudio) {
+          window.Audio = function(...args) {
+            const audio = new OrigAudio(...args);
+            audio.muted = isMuted;
+            htmlAudios.push(audio);
+            return audio;
+          };
+          window.Audio.prototype = OrigAudio.prototype;
+        }
+
+        window.addEventListener("message", (event) => {
+          if (event.data === "MUTE_GAME") {
+            isMuted = true;
+            audioContexts.forEach(ctx => { if (ctx.state === "running") ctx.suspend(); });
+            htmlAudios.forEach(a => { a.muted = true; });
+            document.querySelectorAll("audio, video").forEach(el => { el.muted = true; });
+          } else if (event.data === "UNMUTE_GAME") {
+            isMuted = false;
+            audioContexts.forEach(ctx => { if (ctx.state === "suspended") ctx.resume(); });
+            htmlAudios.forEach(a => { a.muted = false; });
+            document.querySelectorAll("audio, video").forEach(el => { el.muted = false; });
+          }
+        });
+      })();
+    <\/script>
+  `;
+
+  async function playGame(btn) {
     const slot = btn.parentElement;
-    let iframe = slot.querySelector("iframe");
 
-    // 1. First time clicking this button: create its dedicated iframe
-    if (!iframe) {
-      const gameCode = slot.querySelector("template").innerHTML;
-      iframe = document.createElement("iframe");
-      iframe.allowFullscreen = true;
-      iframe.srcdoc = gameCode;
-      slot.appendChild(iframe);
-      
-      // Change button text to show it's running in the background
-      btn.textContent = btn.textContent.replace("▶ Play", "⏯ Resume");
+    // 1. Stop and clean up any previously running game
+    if (runningSlot && runningSlot !== slot) {
+      const oldIframe = runningSlot.querySelector("iframe");
+      if (oldIframe) oldIframe.remove();
+
+      const oldBtn = runningSlot.querySelector("button");
+      oldBtn.textContent = oldBtn.textContent.replace("⏯ Resume", "▶ Play");
+      runningSlot = null;
     }
 
-    // 2. Move the iframe onto the screen and go fullscreen
+    let iframe = slot.querySelector("iframe");
+
+    // 2. Create iframe and load HTML if not already running
+    if (!iframe) {
+      let rawGameCode = "";
+      const fileUrl = btn.getAttribute("data-url");
+
+      if (fileUrl) {
+        // Grab the raw HTML text from the URL
+        const originalText = btn.textContent;
+        btn.textContent = "⏳ Loading...";
+        btn.disabled = true;
+
+        try {
+          const response = await fetch(fileUrl);
+          if (!response.ok) throw new Error("Failed to fetch HTML file");
+          rawGameCode = await response.text();
+
+          // Inject a <base> tag so relative assets (images/scripts) load from the file's original folder
+          const baseFolder = fileUrl.substring(0, fileUrl.lastIndexOf("/") + 1);
+          if (!rawGameCode.includes("<base")) {
+            rawGameCode = `<base href="${baseFolder}">` + rawGameCode;
+          }
+        } catch (err) {
+          alert("Could not grab HTML file. The server may block cross-origin requests (CORS).");
+          btn.textContent = originalText;
+          btn.disabled = false;
+          return;
+        }
+
+        btn.disabled = false;
+        btn.textContent = originalText.replace("▶ Play", "⏯ Resume");
+      } else {
+        // Load from pasted <template> HTML
+        rawGameCode = slot.querySelector("template").innerHTML;
+        btn.textContent = btn.textContent.replace("▶ Play", "⏯ Resume");
+      }
+
+      iframe = document.createElement("iframe");
+      iframe.allowFullscreen = true;
+      iframe.srcdoc = audioControllerScript + rawGameCode;
+      slot.appendChild(iframe);
+      runningSlot = slot;
+    } else {
+      // Unmute if resuming an already-running game
+      iframe.contentWindow.postMessage("UNMUTE_GAME", "*");
+    }
+
+    // 3. Bring iframe on-screen and enter fullscreen
     iframe.style.cssText = "position:fixed; top:0; left:0; width:100vw; height:100vh; border:none; z-index:999999; background:#000;";
-    activeIframe = iframe;
+    fullscreenIframe = iframe;
 
     if (iframe.requestFullscreen) iframe.requestFullscreen().catch(() => {});
     else if (iframe.webkitRequestFullscreen) iframe.webkitRequestFullscreen();
@@ -309,12 +149,12 @@
     iframe.focus();
   }
 
-  // 3. When exiting fullscreen (ESC), hide the iframe off-screen instead of deleting it
+  // 4. Hide and mute when exiting fullscreen
   function handleFullscreenExit() {
-    if (!document.fullscreenElement && !document.webkitFullscreenElement && activeIframe) {
-      // Hiding off-screen (instead of display:none) keeps WebGL/Godot canvases from crashing
-      activeIframe.style.cssText = "position:fixed; top:-9999px; left:-9999px; width:1px; height:1px; border:none;";
-      activeIframe = null;
+    if (!document.fullscreenElement && !document.webkitFullscreenElement && fullscreenIframe) {
+      fullscreenIframe.contentWindow.postMessage("MUTE_GAME", "*");
+      fullscreenIframe.style.cssText = "position:fixed; top:-9999px; left:-9999px; width:1px; height:1px; border:none;";
+      fullscreenIframe = null;
     }
   }
 
